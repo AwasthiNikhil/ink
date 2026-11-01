@@ -1,0 +1,220 @@
+{
+  "name": "ink",
+  "displayName": "Ink",
+  "description": "Highlight text in the editor in any colour, jump between highlights, and keep them across reloads.",
+  "version": "0.2.0",
+  "publisher": "awasthinikhil",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AwasthiNikhil/ink"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ink.highlight",
+        "title": "Highlight / Un-highlight Selection",
+        "category": "Ink"
+      },
+      {
+        "command": "ink.pickColor",
+        "title": "Pick Highlight Color (Wheel)",
+        "category": "Ink"
+      },
+      {
+        "command": "ink.next",
+        "title": "Next Highlight",
+        "category": "Ink"
+      },
+      {
+        "command": "ink.prev",
+        "title": "Previous Highlight",
+        "category": "Ink"
+      },
+      {
+        "command": "ink.clear",
+        "title": "Clear Highlights (File)",
+        "category": "Ink",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "ink.clearAll",
+        "title": "Clear All Highlights",
+        "category": "Ink",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "ink.rename",
+        "title": "Rename Highlight Color",
+        "category": "Ink",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "ink.undo",
+        "title": "Undo Highlight",
+        "category": "Ink"
+      },
+      {
+        "command": "ink.redo",
+        "title": "Redo Highlight",
+        "category": "Ink"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "ink.highlight",
+        "key": "ctrl+shift+1",
+        "mac": "cmd+shift+1",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "ink.pickColor",
+        "key": "ctrl+shift+2",
+        "mac": "cmd+shift+2",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "ink.next",
+        "key": "ctrl+alt+n",
+        "when": "editorTextFocus",
+        "mac": "cmd+alt+n"
+      },
+      {
+        "command": "ink.prev",
+        "key": "ctrl+alt+p",
+        "when": "editorTextFocus",
+        "mac": "cmd+alt+p"
+      },
+      {
+        "command": "ink.rename",
+        "key": "f2",
+        "when": "view == ink.view && viewItem == color"
+      },
+      {
+        "command": "ink.undo",
+        "key": "ctrl+alt+z",
+        "mac": "cmd+alt+z",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "ink.redo",
+        "key": "ctrl+alt+shift+z",
+        "mac": "cmd+alt+shift+z",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ink.highlight",
+          "when": "editorHasSelection",
+          "group": "1_modification"
+        },
+        {
+          "command": "ink.pickColor",
+          "when": "editorHasSelection",
+          "group": "1_modification"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "ink.clear",
+          "when": "view == ink.view",
+          "group": "navigation"
+        },
+        {
+          "command": "ink.clearAll",
+          "when": "view == ink.view",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "ink.rename",
+          "when": "view == ink.view && viewItem == color",
+          "group": "inline"
+        },
+        {
+          "command": "ink.rename",
+          "when": "view == ink.view && viewItem == color"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "ink.view",
+          "name": "Highlights"
+        },
+        {
+          "id": "ink.picker",
+          "name": "Highlight Color",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Ink",
+      "properties": {
+        "ink.style": {
+          "type": "string",
+          "enum": [
+            "background",
+            "underline",
+            "border"
+          ],
+          "default": "background",
+          "enumDescriptions": [
+            "Filled background",
+            "Colored underline",
+            "Colored outline"
+          ],
+          "description": "How highlights are drawn."
+        },
+        "ink.opacity": {
+          "type": "number",
+          "default": 0.35,
+          "minimum": 0.05,
+          "maximum": 1,
+          "description": "Background opacity, so highlighted text stays readable. Only used by the background style."
+        },
+        "ink.gutterIcon": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also show a colored dot in the gutter."
+        },
+        "ink.colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "default": [
+            "#ffd600",
+            "#00c853",
+            "#2979ff",
+            "#ff4081",
+            "#ff6d00"
+          ],
+          "description": "Swatches offered in the Highlight Color view."
+        },
+        "ink.persist": {
+          "type": "string",
+          "enum": [
+            "workspace",
+            "off"
+          ],
+          "default": "workspace",
+          "enumDescriptions": [
+            "Remember highlights per workspace across restarts",
+            "Forget highlights when the window closes"
+          ],
+          "description": "Whether highlights survive a reload."
+        }
+      }
+    }
+  }
+}
